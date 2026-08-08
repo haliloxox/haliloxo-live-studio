@@ -5,7 +5,7 @@ const releaseEndpoint =
 const installerAssetPattern =
   /^(?:Haliloxo-Kurulum-Baslaticisi|Haliloxo-Live-Studio-Setup-[\w.-]+)\.exe$/i;
 const mobileCaptureDownloadUrl =
-  "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.5.0/Haliloxo-Mobile-Capture-1.5.0.apk";
+  "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.0/Haliloxo-Mobile-Capture-1.6.0.apk";
 let resolvedInstallerUrl = "";
 let installerReady = null;
 
@@ -20,8 +20,13 @@ async function hydrateLatestRelease() {
     if (!response.ok) throw new Error(`GitHub ${response.status}`);
 
     const release = await response.json();
-    const installer = (release.assets || []).find((asset) =>
+    const installerAssets = (release.assets || []).filter((asset) =>
       installerAssetPattern.test(asset.name || ""),
+    );
+    const installer = installerAssets.find(
+      (asset) => String(asset.name || "").toLowerCase() === "haliloxo-kurulum-baslaticisi.exe",
+    ) || installerAssets.find((asset) =>
+      /^Haliloxo-Live-Studio-Setup-[\w.-]+\.exe$/i.test(asset.name || ""),
     );
     if (!installer?.browser_download_url) {
       throw new Error("Yayınlanan sürümde Windows kurulum dosyası bulunamadı.");
