@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "1.6.0",
-  "apkUrl": "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.0/Haliloxo-Mobile-Capture-1.6.0.apk",
-  "sha256": "0797b7cc3d36efc00eb5abdcdee5d86399e2d8850fde917bf64586378a49eed9",
-  "notes": "Yeni kalıcı Android yayın imzasına geçildi. 1.5.0 veya daha eski test sürümü yüklüyse eski uygulamayı bir kez kaldırıp 1.6.0 sürümünü yeniden kurun. Bundan sonraki güncellemeler uygulama içinden kurulacaktır. Android 10 ve üzerindeki izin veren oyun/uygulama sesleri ayrı bir masaüstü ses kaynağı olarak aktarılabilir."
+  "versionCode": 12,
+  "versionName": "1.6.1",
+  "apkUrl": "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.1/Haliloxo-Mobile-Capture-1.6.1.apk",
+  "sha256": "1a00a6126d138bcbe6f7a75cda1aac5b81762b26d296028009712a75cd2a8f7e",
+  "notes": "QR eşleştirme tarayıcısı iyileştirildi. Yanlış APK indirme QR'ı artık açıkça belirtilir; kamera hataları görünür olur; dokunarak odaklama, otomatik merkez odaklama, 1280x720 analiz ve ışık düğmesi eklendi. Kamera izni kalıcı reddedildiyse uygulama Android ayarlarına yönlendirir. Secure Pairing v2 ve üretim imzası korunur."
 }
