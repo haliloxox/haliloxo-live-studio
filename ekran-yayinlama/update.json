@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "1.5.0",
-  "apkUrl": "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.5.0/Haliloxo-Mobile-Capture-1.5.0.apk",
-  "sha256": "9664966c1ab2481422ea55d09ebc5347ac579e78b603ea53fc28f8e7a4708474",
-  "notes": "Telefon ekranı ve kamera aktarımında izinler ayrı ele alınır; bilgisayardan başlatılır. Android arka plan hizmeti yalnızca seçilen kaynağın izinlerini kullanır."
+  "versionCode": 11,
+  "versionName": "1.6.0",
+  "apkUrl": "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.0/Haliloxo-Mobile-Capture-1.6.0.apk",
+  "sha256": "0797b7cc3d36efc00eb5abdcdee5d86399e2d8850fde917bf64586378a49eed9",
+  "notes": "Yeni kalıcı Android yayın imzasına geçildi. 1.5.0 veya daha eski test sürümü yüklüyse eski uygulamayı bir kez kaldırıp 1.6.0 sürümünü yeniden kurun. Bundan sonraki güncellemeler uygulama içinden kurulacaktır. Android 10 ve üzerindeki izin veren oyun/uygulama sesleri ayrı bir masaüstü ses kaynağı olarak aktarılabilir."
 }

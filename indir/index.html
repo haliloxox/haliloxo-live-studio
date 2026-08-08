@@ -30,7 +30,12 @@
         return response.json();
       })
       .then((release) => {
-        const installer = (release.assets || []).find((asset) => pattern.test(asset.name || ""));
+        const installers = (release.assets || []).filter((asset) => pattern.test(asset.name || ""));
+        const installer = installers.find(
+          (asset) => String(asset.name || "").toLowerCase() === "haliloxo-kurulum-baslaticisi.exe",
+        ) || installers.find((asset) =>
+          /^Haliloxo-Live-Studio-Setup-[\w.-]+\.exe$/i.test(asset.name || ""),
+        );
         if (!installer || !installer.browser_download_url) throw new Error("asset");
         status.textContent = "Kurulum dosyası indiriliyor…";
         location.replace(installer.browser_download_url);
