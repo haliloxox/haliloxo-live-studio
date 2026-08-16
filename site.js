@@ -4,9 +4,9 @@ const releaseEndpoint =
   "https://api.github.com/repos/haliloxox/haliloxostudio/releases/latest";
 const installerAssetPattern =
   /^(?:Haliloxo-Kurulum-Baslaticisi|Haliloxo-Live-Studio-Setup-[\w.-]+)\.exe$/i;
-const mobileCaptureDownloadUrl =
-  "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.2/Haliloxo-Mobile-Capture-1.6.2.apk";
-let resolvedInstallerUrl = "";
+const fallbackDownload =
+  "https://github.com/haliloxox/haliloxo-live-studio/releases/latest/download/Haliloxo-Live-Studio-Setup-2.0.0.exe";
+let resolvedInstallerUrl = fallbackDownload;
 let installerReady = null;
 
 const formatMegabytes = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
@@ -23,14 +23,16 @@ async function hydrateLatestRelease() {
     const installerAssets = (release.assets || []).filter((asset) =>
       installerAssetPattern.test(asset.name || ""),
     );
-    const installer = installerAssets.find(
-      (asset) => String(asset.name || "").toLowerCase() === "haliloxo-kurulum-baslaticisi.exe",
-    ) || installerAssets.find((asset) =>
+
+    const preferredInstaller = installerAssets.find((asset) =>
       /^Haliloxo-Live-Studio-Setup-[\w.-]+\.exe$/i.test(asset.name || ""),
     );
-    if (!installer?.browser_download_url) {
-      throw new Error("Yayınlanan sürümde Windows kurulum dosyası bulunamadı.");
-    }
+    const legacyInstaller = installerAssets.find((asset) =>
+      /^Haliloxo-Kurulum-Baslaticisi\.exe$/i.test(asset.name || ""),
+    );
+    const installer = preferredInstaller || legacyInstaller;
+
+    if (!installer?.browser_download_url) return;
 
     resolvedInstallerUrl = installer.browser_download_url;
     const version = String(release.tag_name || "Güncel sürüm");
@@ -43,7 +45,7 @@ async function hydrateLatestRelease() {
     });
     return resolvedInstallerUrl;
   } catch (_) {
-    // İndirme düğmesi başarısız bir eski dosya adına yönlenmesin.
+    // GitHub API geçici olarak kullanılamazsa bilinen son kurulum dosyası kullanılır.
     return "";
   }
 }
@@ -61,7 +63,7 @@ function setupInstallerDownload() {
 
       await installerReady;
       if (!resolvedInstallerUrl) {
-        // /indir kendi alan adımızdaki güvenli yedek indirme yönlendirmesidir.
+        // GitHub API kullanılamazsa güvenli fallback sayfasına düşülür.
         location.assign("/indir");
         return;
       }
@@ -84,6 +86,9 @@ function setupInstallerDownload() {
 }
 
 function setupMobileCaptureDownload() {
+  const mobileCaptureDownloadUrl =
+    "https://github.com/haliloxox/haliloxostudio/releases/download/mobile-capture-v1.6.2/Haliloxo-Mobile-Capture-1.6.2.apk";
+
   document.querySelectorAll("[data-mobile-capture-download]").forEach((trigger) => {
     let busy = false;
 
@@ -93,8 +98,6 @@ function setupMobileCaptureDownload() {
       busy = true;
       trigger.setAttribute("aria-busy", "true");
 
-      // Cross-origin download attributes are ignored by browsers. A hidden
-      // frame keeps haliloxo.com visible while the APK response starts download.
       const downloadFrame = document.createElement("iframe");
       downloadFrame.hidden = true;
       downloadFrame.setAttribute("aria-hidden", "true");
