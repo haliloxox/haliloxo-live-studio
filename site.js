@@ -3,7 +3,7 @@
 const releaseEndpoint =
   "https://api.github.com/repos/haliloxox/haliloxostudio/releases/latest";
 const fallbackDownload =
-  "https://github.com/haliloxox/haliloxostudio/releases/latest/download/Haliloxo-Kurulum-Baslaticisi.exe";
+  "https://github.com/haliloxox/haliloxostudio/releases/latest/download/Haliloxo-Live-Studio-Setup-2.0.0.exe";
 let resolvedInstallerUrl = fallbackDownload;
 
 const formatMegabytes = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
@@ -18,11 +18,18 @@ async function hydrateLatestRelease() {
 
     const release = await response.json();
     const installer = (release.assets || []).find((asset) =>
+      /^Haliloxo-Live-Studio-Setup-[\w.-]+\.exe$/i.test(asset.name || ""),
+    );
+
+    const legacyInstaller = (release.assets || []).find((asset) =>
       /^Haliloxo-Kurulum-Baslaticisi\.exe$/i.test(asset.name || ""),
     );
-    if (!installer?.browser_download_url) return;
 
-    resolvedInstallerUrl = installer.browser_download_url;
+    const effectiveInstaller = installer || legacyInstaller;
+
+    if (!effectiveInstaller?.browser_download_url) return;
+
+    resolvedInstallerUrl = effectiveInstaller.browser_download_url;
     const version = String(release.tag_name || "Güncel sürüm");
 
     document.querySelectorAll("[data-version]").forEach((node) => {
